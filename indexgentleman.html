@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fab Gentleman, Cloth Merchants and Custom Tailoring, Srinagar</title>
+<meta name="claude:search" content="Website for Fab Gentleman (Sultan Buch & Sons, since 1901), cloth merchants and custom tailors in Gopi Nath Bazar, Srinagar. Browse suiting fabrics, wedding suits and tailoring, then order or ask on WhatsApp. Navy pinstripe and brass look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e6;--surface:#fffdf8;--ink:#0f1b33;--muted:#59627a;--brass:#b8862b;--brass2:#d9a84a;--brass-ink:#1a1204;--line:#e3dac3;--navy:#0f1b33;--navy2:#16264a;--cream:#f6f1e6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1122;--surface:#121d38;--ink:#f3eddc;--muted:#a5afc6;--line:#27375c;--navy:#070d1a;--navy2:#0e1830;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1122;--surface:#121d38;--ink:#f3eddc;--muted:#a5afc6;--line:#27375c;--navy:#070d1a;--navy2:#0e1830;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Mulish,system-ui,sans-serif}
+a:focus-visible,button:focus-visible{outline:3px solid var(--brass2);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.eyebrow{font:800 12px/1 Mulish,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--brass2)}
+.btn{display:inline-block;padding:14px 26px;border-radius:2px;font:800 13px/1 Mulish,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--brass2);background:var(--brass2);color:var(--brass-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+
+/* hero */
+.hero{background:repeating-linear-gradient(90deg,var(--navy) 0 14px,var(--navy2) 14px 15px);color:#f3eddc;padding:64px 0 0;position:relative;overflow:hidden}
+.hero .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
+.hero .top a{color:#f3eddc;text-decoration:none;font:800 12px/1 Mulish,sans-serif;letter-spacing:.18em;text-transform:uppercase;border-bottom:1.5px solid var(--brass2);padding-bottom:4px}
+.hero h1{font:700 clamp(54px,15vw,120px)/.92 "Cormorant Garamond",Georgia,serif;margin:14px 0 18px;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--brass2)}
+.hero p.lead{max-width:36ch;font-size:19px;margin:0 0 30px;color:#d8d2c0}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-top:1px solid rgba(217,168,74,.45)}
+.stats div{padding:22px 8px 26px;text-align:center;border-right:1px solid rgba(217,168,74,.25)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:700 clamp(28px,8vw,48px)/1 "Cormorant Garamond",Georgia,serif;color:var(--brass2)}
+.stats span{font:600 11px/1.3 Mulish,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#cfc8b3}
+
+/* brands */
+.brands{border-bottom:1px solid var(--line);background:var(--surface)}
+.brands .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding-top:22px;padding-bottom:22px;align-items:center}
+.brands small{flex-basis:100%;text-align:center;font:800 11px/1 Mulish,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.brands span{font:700 clamp(22px,5vw,30px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;flex:1;text-align:center;white-space:nowrap}
+
+section{padding:64px 0}
+h2{font:700 clamp(36px,8vw,52px)/1.05 "Cormorant Garamond",Georgia,serif;margin:10px 0 10px}
+.sub{color:var(--muted);margin:0 0 28px;max-width:46ch}
+.eyebrow.dk{color:var(--brass)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .eyebrow.dk{color:var(--brass2)}}
+
+/* services */
+.svc{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.svc article{background:var(--surface);border:1px solid var(--line);padding:26px 24px 28px;position:relative}
+.svc .n{font:700 64px/1 "Cormorant Garamond",Georgia,serif;color:var(--brass2);opacity:.85}
+.svc h3{font:700 26px/1.15 "Cormorant Garamond",Georgia,serif;margin:6px 0 6px}
+.svc p{margin:0;color:var(--muted);font-size:15px}
+
+/* catalog */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:18px}
+.tab{flex:none;padding:11px 20px;border-radius:2px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 12px/1 Mulish,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.item{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;position:relative}
+.item::before{content:"";height:4px;background:linear-gradient(90deg,var(--brass),var(--brass2))}
+.item .b{padding:20px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item .tag{font:800 10px/1 Mulish,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .item .tag{color:var(--brass2)}}
+.item h3{margin:0;font:700 26px/1.1 "Cormorant Garamond",Georgia,serif}
+.item p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+.item .btn{margin-top:14px;text-align:center;padding:12px 14px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* promise */
+.promise{background:linear-gradient(135deg,var(--brass),var(--brass2));color:var(--brass-ink);text-align:center;padding:60px 0}
+.promise h2{margin:0 0 10px;font-size:clamp(34px,8vw,58px)}
+.promise p{margin:0 auto 24px;max-width:40ch;font-weight:600}
+.promise .btn{background:var(--navy);border-color:var(--navy);color:#f3eddc}
+
+/* visit */
+.visit{background:var(--navy);color:#f3eddc}
+.visit dl{margin:0 0 28px;display:grid;grid-template-columns:auto 1fr;gap:14px 22px}
+.visit dt{font:800 11px/1.9 Mulish,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--brass2)}
+.visit dd{margin:0;font-size:18px}
+.visit .sub{color:#cfc8b3}
+footer{background:var(--navy);color:#9aa3ba;font-size:13px;text-align:center;padding:22px 0 90px;border-top:1px solid rgba(217,168,74,.25)}
+
+/* order form */
+.order{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.form{display:grid;gap:16px;max-width:560px}
+.form label{font:800 11px/1 Mulish,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:grid;gap:8px}
+.form input,.form select,.form textarea{font:400 16px Mulish,sans-serif;padding:14px;border:1.5px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);width:100%}
+.form textarea{min-height:96px;resize:vertical}
+.form .btn{justify-self:start}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+
+/* floating whatsapp */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--brass2);color:var(--brass-ink);text-decoration:none;font:800 12px/1 Mulish,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:16px 22px;border-radius:999px;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+<div class="top"><span class="eyebrow">Sultan Buch &amp; Sons</span><a href="tel:+916005447521">Call us</a></div>
+<span class="eyebrow">Srinagar · Since 1901</span>
+<h1>Fab <em>Gentleman</em></h1>
+<p class="lead">Fine suiting cloth and custom tailoring, trusted by Kashmir for over a hundred years.</p>
+<div class="btns">
+<a class="btn" href="#shop">Browse the collection</a>
+<a class="btn ghost" href="#book">Book a suit</a>
+</div>
+<div class="stats">
+<div><b>1901</b><span>Established</span></div>
+<div><b>24 hrs</b><span>Suit stitching</span></div>
+<div><b>4</b><span>Top brands</span></div>
+</div>
+</div>
+</header>
+
+<div class="brands"><div class="wrap">
+<small>Brands we stock</small>
+<span>Raymond</span><span>OCM</span><span>DIGJAM</span><span>Reid &amp; Taylor</span>
+</div></div>
+
+<main>
+<section>
+<div class="wrap">
+<span class="eyebrow dk">What we do</span>
+<h2>Cloth, ready suits and tailoring</h2>
+<p class="sub">Everything for your wedding or your wardrobe, under one roof.</p>
+<div class="svc">
+<article><div class="n">01</div><h3>Suiting fabrics</h3><p>Raymond, Reid &amp; Taylor, OCM and DIGJAM, cut to the length you need.</p></article>
+<article><div class="n">02</div><h3>Wedding and readymade suits</h3><p>Dress materials for the groom and family, plus suits ready to wear.</p></article>
+<article><div class="n">03</div><h3>Custom tailoring</h3><p>Stitched to your measurements, and ready within 24 hours.</p></article>
+</div>
+</div>
+</section>
+
+<section id="shop" style="padding-top:0">
+<div class="wrap">
+<span class="eyebrow dk">The collection</span>
+<h2>Browse and order</h2>
+<p class="sub">Tap Order on WhatsApp and we will reply with options and price.</p>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+</div>
+</section>
+
+<div class="promise"><div class="wrap">
+<h2>Your suit, stitched in 24 hours</h2>
+<p>Need it for a wedding or an event? Send us a message and we will get started.</p>
+<a class="btn" id="wa2" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
+</div></div>
+
+<section id="book" class="order">
+<div class="wrap">
+<span class="eyebrow dk">Book your suit</span>
+<h2>Tell us what you need</h2>
+<p class="sub">Fill this in and it opens WhatsApp with your message ready to send.</p>
+<div class="form">
+<label>Your name<input id="fn" type="text" placeholder="Your name" autocomplete="name"></label>
+<label>What do you need<select id="fo">
+<option>A wedding suit</option>
+<option>Suit fabric</option>
+<option>A readymade suit</option>
+<option>Custom tailoring</option>
+<option>A suit stitched in 24 hours</option>
+</select></label>
+<label>Details (optional)<textarea id="fm" placeholder="Date needed, colour, brand, anything else"></textarea></label>
+<button type="button" class="btn" id="bookbtn">Send on WhatsApp</button>
+</div>
+</div>
+</section>
+
+<section id="visit" class="visit">
+<div class="wrap">
+<span class="eyebrow">Find us</span>
+<h2>Visit the shop</h2>
+<p class="sub">Come and feel the cloth, or ask us to send it to you.</p>
+<dl>
+<dt>Address</dt><dd>Opposite Srinagar Times Office, Gopi Nath Bazar, Srinagar</dd>
+<dt>Phone</dt><dd>+91 6005447521</dd>
+<dt>Since</dt><dd>1901, Sultan Buch &amp; Sons</dd>
+</dl>
+<div class="btns">
+<a class="btn" id="wa" href="#" target="_blank" rel="noopener">Message on WhatsApp</a>
+<a class="btn ghost" href="tel:+916005447521">Call the shop</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">© Fab Gentleman · Sultan Buch &amp; Sons · Srinagar</div></footer>
+<a class="fab" id="wa3" href="#" target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+var PHONE = "916005447521";
+var ITEMS = [
+ {n:"Raymond suiting",c:"Fabrics",t:"Raymond",d:"Fine suit and trouser fabric."},
+ {n:"Reid & Taylor suiting",c:"Fabrics",t:"Reid & Taylor",d:"Premium wool suiting."},
+ {n:"OCM fabrics",c:"Fabrics",t:"OCM",d:"Warm woollens for Kashmir winters."},
+ {n:"DIGJAM fabrics",c:"Fabrics",t:"DIGJAM",d:"Suiting for daily and formal wear."},
+ {n:"Wedding suit material",c:"Suits",t:"Wedding",d:"Dress materials for the groom and family."},
+ {n:"Readymade suits",c:"Suits",t:"Ready to wear",d:"Ready to wear, many sizes."},
+ {n:"Custom tailoring",c:"Tailoring",t:"Made to measure",d:"Suits made to your measurements."},
+ {n:"24 hour stitching",c:"Tailoring",t:"Express",d:"Suits stitched within 24 hours."}
+];
+var cats = ["All"].concat(ITEMS.map(function(i){return i.c}).filter(function(v,i,a){return a.indexOf(v)===i}));
+var cur = "All";
+function wa(msg){return "https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg)}
+function render(){
+ var t=document.getElementById("tabs");t.innerHTML="";
+ cats.forEach(function(c){
+  var b=document.createElement("button");b.className="tab";b.textContent=c;
+  b.setAttribute("aria-pressed",c===cur);
+  b.onclick=function(){cur=c;render()};t.appendChild(b);
+ });
+ var g=document.getElementById("grid");g.innerHTML="";
+ ITEMS.filter(function(i){return cur==="All"||i.c===cur}).forEach(function(i){
+  var e=document.createElement("article");e.className="item";
+  e.innerHTML='<div class="b"><span class="tag"></span><h3></h3><p></p><a class="btn" target="_blank" rel="noopener">Order on WhatsApp</a></div>';
+  e.querySelector(".tag").textContent=i.t;
+  e.querySelector("h3").textContent=i.n;e.querySelector("p").textContent=i.d;
+  e.querySelector("a").href=wa("Hello Fab Gentleman, I want to order: "+i.n+". Please share options and price.");
+  g.appendChild(e);
+ });
+}
+render();
+var q=wa("Hello Fab Gentleman, I have a question.");
+["wa","wa2","wa3"].forEach(function(id){document.getElementById(id).href=q});
+document.getElementById("bookbtn").onclick=function(){
+ var n=document.getElementById("fn").value.trim(),o=document.getElementById("fo").value,m=document.getElementById("fm").value.trim();
+ window.open(wa("Hello Fab Gentleman, I am "+(n||"a customer")+". I want: "+o+"."+(m?" "+m:"")),"_blank");
+};
+document.documentElement.classList.add("js");
+var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12}):null;
+document.querySelectorAll(".svc article,main h2,.brands span,.stats div,.visit dl,.form,.promise .wrap").forEach(function(el){el.classList.add("rv");if(io){io.observe(el)}else{el.classList.add("in")}});
+</script>
+</body>
+</html>
