@@ -14,13 +14,34 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1180px;m
 .section-title{grid-column:span 12;display:flex;justify-content:space-between;align-items:center;margin:8px 0 -3px}.section-title h3{font-size:16px;margin:0}.section-title span{color:var(--muted);font-size:12px}.form-card{grid-column:span 5}.activity-card{grid-column:span 7}.field{margin-bottom:12px}.field label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px}.field input,.field select,.search{width:100%;border:1px solid #30435e;background:#0c1728;color:var(--text);padding:11px 12px;border-radius:11px;outline:none}.field input:focus,.field select:focus,.search:focus{border-color:var(--mint);box-shadow:0 0 0 3px #7ce7bd18}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.type-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:13px}.type-switch button{background:#0d1929;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:9px;font-size:12px;font-weight:700}.type-switch button.active[data-kind=expense]{background:#49283a;color:#ffb4ca;border-color:#a44c71}.type-switch button.active[data-kind=income]{background:#153b35;color:#9cf0cf;border-color:#387f6b}.full{width:100%}.form-msg{min-height:18px;color:var(--mint);font-size:11px;margin:8px 0 0}.activity-tools{display:flex;gap:8px;align-items:center}.search{max-width:190px;padding:8px 10px;font-size:12px}.filter{background:#0c1728;border:1px solid #30435e;color:var(--text);padding:8px 10px;border-radius:10px;font-size:12px}.transaction-list{margin-top:8px}.transaction{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #25364b}.transaction:last-child{border-bottom:0}.tx-icon{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:#20334a;font-size:16px;flex-shrink:0}.tx-main{flex:1;min-width:0}.tx-main strong{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tx-main span{font-size:10px;color:var(--muted)}.tx-right{text-align:right;white-space:nowrap}.tx-right strong{display:block;font-size:12px}.positive{color:var(--mint)}.negative{color:#ff9cba}.tx-right button{background:none;border:0;color:#8192a9;font-size:10px;padding:3px}.empty{text-align:center;padding:28px 10px;color:var(--muted);font-size:12px}.empty b{display:block;color:var(--text);font-size:14px;margin-bottom:4px}.insight-card{grid-column:span 12}.insight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.insight{background:#0d1929;border:1px solid #263750;border-radius:13px;padding:14px}.insight small{color:var(--muted);font-size:10px}.insight strong{display:block;font-size:17px;margin-top:4px}.category-bars{display:grid;gap:11px;margin-top:12px}.cat-row{display:grid;grid-template-columns:105px 1fr 85px;align-items:center;gap:10px;font-size:11px}.cat-row span:first-child{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cat-track{height:7px;background:#273850;border-radius:20px;overflow:hidden}.cat-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#7ce7bd,#83b8ff)}.cat-row b{text-align:right;font-size:11px}.footer{color:#71839b;text-align:center;font-size:10px;margin:26px 0 0}.footer strong{color:#9fb2c8}.modal-backdrop{position:fixed;inset:0;background:#030914bb;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-backdrop.open{display:flex}.modal{width:min(430px,100%);background:#142238;border:1px solid #344965;border-radius:20px;padding:20px;box-shadow:0 25px 80px #0009}.modal h3{margin:0 0 15px}.modal-actions{display:flex;gap:8px;margin-top:15px}.modal-actions button{flex:1}.hidden{display:none!important}
 @media(max-width:800px){.metric{grid-column:span 6}.budget-card,.goal-card{grid-column:span 12}.form-card,.activity-card{grid-column:span 12}.activity-tools{flex:1}.search{max-width:none;flex:1}.hero{align-items:flex-start;flex-direction:column}.month-select{width:100%}}
 @media(max-width:440px){.shell{padding:17px 13px 35px}.card{padding:15px}.topbar{margin-bottom:22px}.pill{display:none}.metric-value{font-size:22px}.two{gap:7px}.cat-row{grid-template-columns:82px 1fr 68px}.insight-grid{grid-template-columns:1fr}.activity-tools{flex-wrap:wrap}.search{min-width:100%}}
+
+/* PocketSave upgrade */
+.quick-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.quick-chip{border:1px solid #30435e;background:#0c1728;color:#dce8f5;border-radius:999px;padding:8px 11px;font-size:11px}
+.quick-chip:hover{border-color:var(--mint);color:var(--mint)}
+.extra-card{grid-column:span 6}.wide-card{grid-column:span 12}
+.trend-bars{height:150px;display:flex;align-items:flex-end;gap:10px;padding:12px 4px 0;border-bottom:1px solid #30435e}
+.trend-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.trend-bar{width:min(34px,75%);min-height:3px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#8beac4,#4b9eae)}
+.trend-col small{font-size:10px;color:var(--muted)}.trend-col b{font-size:9px;color:#dce8f5}
+.category-budget-list{display:grid;gap:10px}.category-budget-row{display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:10px;font-size:11px}
+.category-budget-row span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.category-budget-row .progress-track{margin:0;height:7px}.category-budget-row strong{font-size:11px}
+.toolbar-btn{border:1px solid var(--line);background:#122037;color:var(--text);border-radius:10px;padding:8px 10px;font-size:11px}
+body.light{--bg:#eef3f8;--panel:#fff;--panel2:#f5f8fc;--line:#d7e0eb;--text:#152235;--muted:#5f7085;--shadow:0 12px 30px #21344a12;background:radial-gradient(ellipse at 15% -10%,#d7f4e9 0,transparent 35%),#eef3f8;color:var(--text)}
+body.light .card{background:linear-gradient(160deg,#fff,#f7faff)}body.light .field input,body.light .field select,body.light .search,body.light .filter,body.light .month-select,body.light .quick-chip{background:#fff;color:#152235;border-color:#ccd8e5}
+body.light .secondary,body.light .toolbar-btn{background:#eaf0f7;color:#203148;border-color:#d0dce9}
+body.light .insight,body.light .type-switch button{background:#f1f5fa;color:#203148;border-color:#d7e0eb}
+body.light .transaction{border-color:#e1e8f0}body.light .progress-track,body.light .cat-track{background:#e2eaf2}
+@media(max-width:800px){.extra-card{grid-column:span 12}}
+
 </style>
 </head>
 <body>
 <div class="shell">
 <header class="topbar">
   <div class="brand"><div class="logo">₹</div><div><h1>PocketSave</h1><p>Your money, with a plan.</p></div></div>
-  <div class="top-actions"><span class="pill">🔒 Private on this device</span><button class="btn secondary" id="exportBtn">Export CSV</button></div>
+  <div class="top-actions"><span class="pill">🔒 Private on this device</span><button class="toolbar-btn" id="themeBtn" type="button">☀️ Theme</button><button class="btn secondary" id="exportBtn">Export CSV</button><button class="toolbar-btn" id="backupBtn" type="button">Backup</button><label class="toolbar-btn" for="importFile" style="cursor:pointer">Restore<input id="importFile" type="file" accept="application/json" hidden></label></div>
 </header>
 <section class="hero">
   <div><div class="eyebrow">Your personal money dashboard</div><h2>Small steps. <span style="color:var(--mint)">Big savings.</span></h2><p>See what comes in, what goes out, and what you're building toward.</p></div>
@@ -44,11 +65,20 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1180px;m
     <div class="progress-track goal-progress"><div class="progress-fill" id="goalProgress"></div></div>
     <div class="progress-meta"><span id="goalLeft">Add a goal to start tracking.</span><strong id="goalPercent">0%</strong></div>
   </section>
+
+  <section class="card extra-card">
+    <div class="card-head"><div><h3>Category spending limits</h3><div class="subtle">Set a separate guide for important categories.</div></div><button class="btn secondary" id="categoryBudgetBtn">Edit limits</button></div>
+    <div id="categoryBudgetList" class="category-budget-list"><div class="empty">No category limits yet.</div></div>
+  </section>
+  <section class="card extra-card">
+    <div class="card-head"><div><h3>Six-month overview</h3><div class="subtle">Compare income and expenses over time.</div></div><span class="pill">Monthly trend</span></div>
+    <div class="trend-bars" id="trendBars"></div>
+  </section>
   <div class="section-title"><h3>Manage your money</h3><span>Simple entries, clearer picture.</span></div>
   <section class="card form-card">
     <div class="card-head"><div><h3>Add a transaction</h3><div class="subtle">Record income or an expense.</div></div><span class="pill">Quick add</span></div>
     <div class="type-switch"><button class="active" data-kind="expense" id="expenseTab">− Expense</button><button data-kind="income" id="incomeTab">＋ Income</button></div>
-    <form id="transactionForm">
+    <div class="subtle">Quick add</div><div class="quick-actions"><button type="button" class="quick-chip" data-quick="Food">🍎 Food</button><button type="button" class="quick-chip" data-quick="Travel">🚌 Travel</button><button type="button" class="quick-chip" data-quick="Education">📚 Study</button><button type="button" class="quick-chip" data-quick="Shopping">🛍️ Shopping</button></div><form id="transactionForm">
       <div class="field"><label for="txTitle">Description</label><input id="txTitle" maxlength="60" placeholder="e.g. Lunch, books, allowance" required></div>
       <div class="two"><div class="field"><label for="txAmount">Amount (₹)</label><input id="txAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div><div class="field"><label for="txCategory">Category</label><select id="txCategory"><option>Food</option><option>Travel</option><option>Shopping</option><option>Education</option><option>Entertainment</option><option>Bills</option><option>Health</option><option>Other</option></select></div></div>
       <div class="field"><label for="txDate">Date</label><input id="txDate" type="date" required></div>
@@ -72,9 +102,9 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1180px;m
 <script>
 (()=>{
 'use strict';
-const $=id=>document.getElementById(id),KEY='pocketsave_v2',OLD='ptdata',BUDGET='pocketsave_budget_v2',GOAL='pocketsave_goal_v2';
+const $=id=>document.getElementById(id),KEY='pocketsave_v2',OLD='ptdata',BUDGET='pocketsave_budget_v2',GOAL='pocketsave_goal_v2',CATBUDGET='pocketsave_category_budgets_v1';
 const today=new Date(),monthKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')};
-let month=monthKey(today),kind='expense',entries=[],budget=0,goal={name:'Your next goal',target:0,saved:0},modalSaveAction=null;
+let month=monthKey(today),kind='expense',entries=[],budget=0,goal={name:'Your next goal',target:0,saved:0},categoryBudgets=safeRead(CATBUDGET,{}),modalSaveAction=null;
 const safeRead=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}};
 entries=safeRead(KEY,null);
 if(!Array.isArray(entries)){const old=safeRead(OLD,[]);entries=Array.isArray(old)?old.map((x,i)=>({id:'old-'+i,title:String(x.title||'Transaction'),amount:Number(x.value)||0,type:x.kind==='income'?'income':'expense',category:'Other',date:today.toISOString().slice(0,10)})):[]}
@@ -82,7 +112,7 @@ budget=Number(localStorage.getItem(BUDGET)??localStorage.getItem('ptbudget')??0)
 goal=safeRead(GOAL,goal);
 $('monthPicker').value=month;$('txDate').value=today.toISOString().slice(0,10);
 const money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2});
-const save=()=>{localStorage.setItem(KEY,JSON.stringify(entries));localStorage.setItem(BUDGET,String(budget));localStorage.setItem(GOAL,JSON.stringify(goal));render()};
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(entries));localStorage.setItem(BUDGET,String(budget));localStorage.setItem(GOAL,JSON.stringify(goal));localStorage.setItem(CATBUDGET,JSON.stringify(categoryBudgets));render()};
 const selected=()=>entries.filter(x=>(x.date||'').slice(0,7)===month);
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(){
@@ -99,7 +129,18 @@ function render(){
  const expenses=list.filter(x=>x.type==='expense'),cats={};expenses.forEach(x=>cats[x.category||'Other']=(cats[x.category||'Other']||0)+x.amount);
  const sorted=Object.entries(cats).sort((a,b)=>b[1]-a[1]);$('topCategory').textContent=sorted[0]?.[0]||'—';$('expenseCount').textContent=expenses.length;$('averageExpense').textContent=money(expenses.length?spent/expenses.length:0);
  $('categoryBars').innerHTML=sorted.length?sorted.map(([name,val])=>'<div class="cat-row"><span>'+escapeHTML(name)+'</span><div class="cat-track"><i style="width:'+Math.max(2,spent?val/spent*100:0)+'%"></i></div><b>'+money(val)+'</b></div>').join(''):'<div class="empty">Your category breakdown will appear after you add expenses.</div>';
- renderTransactions();
+ renderCategoryBudgets(list,cats);renderTrend();renderTransactions();
+}
+function renderCategoryBudgets(list,cats){
+ const host=$('categoryBudgetList'),names=Object.keys(categoryBudgets||{});
+ if(!names.length){host.innerHTML='<div class="empty">No category limits yet. Use “Edit limits” to add one.</div>';return}
+ host.innerHTML=names.map(name=>{const cap=Number(categoryBudgets[name])||0,used=Number(cats[name])||0,p=cap?used/cap*100:0;return '<div class="category-budget-row"><span>'+escapeHTML(name)+'</span><div class="progress-track"><div class="progress-fill" style="width:'+Math.min(100,p)+'%;background:'+(p>100?'#ff8d8d':'linear-gradient(90deg,#5bd6aa,#9bf0c9)')+'"></div></div><strong>'+money(used)+' / '+money(cap)+'</strong></div>'}).join('');
+}
+function renderTrend(){
+ const months=[];for(let i=5;i>=0;i--){const d=new Date(today.getFullYear(),today.getMonth()-i,1);months.push(monthKey(d))}
+ const vals=months.map(m=>{const xs=entries.filter(x=>(x.date||'').slice(0,7)===m);return {m,inc:xs.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0),out:xs.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0)}});
+ const max=Math.max(1,...vals.flatMap(x=>[x.inc,x.out]));
+ $('trendBars').innerHTML=vals.map(x=>'<div class="trend-col"><b>'+money(x.out)+'</b><div style="display:flex;align-items:flex-end;gap:3px;height:100%;width:100%;justify-content:center"><i class="trend-bar" title="Income '+money(x.inc)+'" style="height:'+Math.max(3,x.inc/max*75)+'%"></i><i class="trend-bar" title="Expenses '+money(x.out)+'" style="height:'+Math.max(3,x.out/max*75)+'%;background:linear-gradient(180deg,#ffb0c5,#c65c85)"></i></div><small>'+new Date(x.m+'-02').toLocaleDateString('en-IN',{month:'short'})+'</small></div>').join('');
 }
 function renderTransactions(){
  const query=$('searchTx').value.trim().toLowerCase(),filter=$('filterTx').value;
@@ -110,6 +151,12 @@ function renderTransactions(){
 }
 function setKind(next){kind=next;$('expenseTab').classList.toggle('active',kind==='expense');$('incomeTab').classList.toggle('active',kind==='income');$('submitTx').textContent=kind==='expense'?'＋ Add expense':'＋ Add income'}
 $('expenseTab').addEventListener('click',()=>setKind('expense'));$('incomeTab').addEventListener('click',()=>setKind('income'));
+document.querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>{$('txCategory').value=b.dataset.quick;$('txTitle').value=b.dataset.quick;$('txAmount').focus()}));
+$('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('light');$('themeBtn').textContent=document.body.classList.contains('light')?'🌙 Dark':'☀️ Theme';localStorage.setItem('pocketsave_theme',document.body.classList.contains('light')?'light':'dark')});
+if(localStorage.getItem('pocketsave_theme')==='light'){document.body.classList.add('light');$('themeBtn').textContent='🌙 Dark'}
+$('categoryBudgetBtn').addEventListener('click',()=>{const cats=['Food','Travel','Shopping','Education','Entertainment','Bills','Health','Other'];const fields=cats.map(n=>'<div class="field"><label for="cb_'+n+'">'+n+' limit (₹)</label><input id="cb_'+n+'" type="number" min="0" step="0.01" value="'+(categoryBudgets[n]||'')+'" placeholder="Leave blank to skip"></div>').join('');openModal('Category spending limits',fields,()=>{const next={};for(const n of cats){const raw=$('cb_'+n).value;if(raw!==''){const v=Number(raw);if(!Number.isFinite(v)||v<0)return false;if(v>0)next[n]=v}}categoryBudgets=next;return true})});
+$('backupBtn').addEventListener('click',()=>{const data={app:'PocketSave',version:1,exportedAt:new Date().toISOString(),entries,budget,goal,categoryBudgets};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pocketsave-backup.json';a.click();URL.revokeObjectURL(url)});
+$('importFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data||data.app!=='PocketSave'||!Array.isArray(data.entries))throw Error('Invalid backup');if(!confirm('Restore this backup? It will replace the data currently saved in this browser.'))return;entries=data.entries.filter(x=>x&&typeof x.title==='string'&&Number.isFinite(Number(x.amount))&&Number(x.amount)>=0).map(x=>({...x,amount:Number(x.amount)}));budget=Math.max(0,Number(data.budget)||0);goal=data.goal&&typeof data.goal==='object'?data.goal:goal;categoryBudgets=data.categoryBudgets&&typeof data.categoryBudgets==='object'?data.categoryBudgets:{};save();alert('Backup restored.')}catch(err){alert('Could not restore this file. Please choose a valid PocketSave backup.')}finally{e.target.value=''}});
 $('transactionForm').addEventListener('submit',e=>{e.preventDefault();const title=$('txTitle').value.trim(),amount=Number($('txAmount').value),date=$('txDate').value;if(!title||!Number.isFinite(amount)||amount<=0||!date){$('formMsg').textContent='Please add a description, valid amount and date.';return}
  entries.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,amount,type:kind,category:$('txCategory').value,date});$('txTitle').value='';$('txAmount').value='';$('formMsg').textContent='Saved on this device ✓';save()});
 $('transactionList').addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b)return;entries=entries.filter(x=>x.id!==b.dataset.delete);save()});
