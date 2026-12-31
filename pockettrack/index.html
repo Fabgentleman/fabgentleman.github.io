@@ -156,8 +156,8 @@ body.light .transaction{border-color:#e1e8f0}body.light .progress-track,body.lig
 'use strict';
 const $=id=>document.getElementById(id),KEY='pocketsave_v2',OLD='ptdata',BUDGET='pocketsave_budget_v2',GOAL='pocketsave_goal_v2',CATBUDGET='pocketsave_category_budgets_v1';
 const today=new Date(),monthKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')};
-let month=monthKey(today),kind='expense',entries=[],budget=0,goal={name:'Your next goal',target:0,saved:0},categoryBudgets=safeRead(CATBUDGET,{}),profile=safeRead('pocketsave_profile_v1',{setupComplete:false,year:new Date().getFullYear(),annualIncome:0,startingSavings:0}),modalSaveAction=null;
 const safeRead=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}};
+let month=monthKey(today),kind='expense',entries=[],budget=0,goal={name:'Your next goal',target:0,saved:0},categoryBudgets=safeRead(CATBUDGET,{}),profile=safeRead('pocketsave_profile_v1',{setupComplete:false,year:new Date().getFullYear(),annualIncome:0,startingSavings:0}),modalSaveAction=null;
 entries=safeRead(KEY,null);
 if(!Array.isArray(entries)){const old=safeRead(OLD,[]);entries=Array.isArray(old)?old.map((x,i)=>({id:'old-'+i,title:String(x.title||'Transaction'),amount:Number(x.value)||0,type:x.kind==='income'?'income':'expense',category:'Other',date:today.toISOString().slice(0,10)})):[]}
 budget=Number(localStorage.getItem(BUDGET)??localStorage.getItem('ptbudget')??0)||0;
