@@ -35,13 +35,38 @@ body.light .insight,body.light .type-switch button{background:#f1f5fa;color:#203
 body.light .transaction{border-color:#e1e8f0}body.light .progress-track,body.light .cat-track{background:#e2eaf2}
 @media(max-width:800px){.extra-card{grid-column:span 12}}
 
+
+/* Welcome flow and motion polish */
+.shell{animation:pageEnter .65s cubic-bezier(.2,.7,.2,1) both}
+.card{animation:cardEnter .55s cubic-bezier(.2,.7,.2,1) both;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.card:hover{transform:translateY(-3px);border-color:#45617e;box-shadow:0 22px 48px #02081766}
+.grid>.card:nth-of-type(2){animation-delay:.04s}.grid>.card:nth-of-type(3){animation-delay:.08s}.grid>.card:nth-of-type(4){animation-delay:.12s}
+.progress-fill{animation:fillIn .9s cubic-bezier(.2,.7,.2,1) both}
+.btn,.toolbar-btn,.quick-chip{transition:transform .18s ease,filter .18s ease,background .18s ease}
+.btn:active,.toolbar-btn:active,.quick-chip:active{transform:scale(.97)}
+.setup-backdrop{z-index:10;background:#030914d9;backdrop-filter:blur(12px)}
+.setup-modal{width:min(540px,100%);max-height:min(92vh,820px);overflow:auto;animation:modalPop .45s cubic-bezier(.18,.8,.25,1.15) both}
+.setup-modal h2{font-size:clamp(23px,4vw,30px);letter-spacing:-.8px;line-height:1.15;margin:8px 0}
+.setup-mark{width:54px;height:54px;border-radius:18px;background:linear-gradient(145deg,#8df0c6,#4ebd9d);display:grid;place-items:center;color:#08251e;font-size:28px;font-weight:900;margin-bottom:15px;box-shadow:0 8px 28px #54d4a344}
+.setup-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:18px}
+.setup-fields .field:first-child,.setup-fields .field:nth-child(2){grid-column:span 1}
+.setup-note{font-size:11px;color:var(--muted);margin:4px 0 0}
+.setup-modal .modal-actions{position:sticky;bottom:-20px;background:#142238;padding:12px 0 2px}
+.yearly-card{animation-delay:.16s}
+@keyframes pageEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardEnter{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes modalPop{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fillIn{from{width:0} }
+@media(max-width:520px){.setup-fields{grid-template-columns:1fr}.setup-fields .field{grid-column:span 1!important}.setup-modal .modal-actions{bottom:-20px}.top-actions{flex-wrap:wrap;justify-content:flex-end}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
 <div class="shell">
 <header class="topbar">
   <div class="brand"><div class="logo">₹</div><div><h1>PocketSave</h1><p>Your money, with a plan.</p></div></div>
-  <div class="top-actions"><span class="pill">🔒 Private on this device</span><button class="toolbar-btn" id="themeBtn" type="button">☀️ Theme</button><button class="btn secondary" id="exportBtn">Export CSV</button><button class="toolbar-btn" id="backupBtn" type="button">Backup</button><label class="toolbar-btn" for="importFile" style="cursor:pointer">Restore<input id="importFile" type="file" accept="application/json" hidden></label></div>
+  <div class="top-actions"><span class="pill">🔒 Private on this device</span><button class="toolbar-btn" id="setupBtn" type="button">⚙️ Setup</button><button class="toolbar-btn" id="themeBtn" type="button">☀️ Theme</button><button class="btn secondary" id="exportBtn">Export CSV</button><button class="toolbar-btn" id="backupBtn" type="button">Backup</button><label class="toolbar-btn" for="importFile" style="cursor:pointer">Restore<input id="importFile" type="file" accept="application/json" hidden></label></div>
 </header>
 <section class="hero">
   <div><div class="eyebrow">Your personal money dashboard</div><h2>Small steps. <span style="color:var(--mint)">Big savings.</span></h2><p>See what comes in, what goes out, and what you're building toward.</p></div>
@@ -74,6 +99,16 @@ body.light .transaction{border-color:#e1e8f0}body.light .progress-track,body.lig
     <div class="card-head"><div><h3>Six-month overview</h3><div class="subtle">Compare income and expenses over time.</div></div><span class="pill">Monthly trend</span></div>
     <div class="trend-bars" id="trendBars"></div>
   </section>
+  
+  <section class="card wide-card yearly-card">
+    <div class="card-head"><div><h3>Your year at a glance</h3><div class="subtle">A bigger picture of your money this year.</div></div><span class="pill" id="yearLabel">This year</span></div>
+    <div class="insight-grid">
+      <div class="insight"><small>Yearly income plan</small><strong id="yearlyIncomePlan">₹0</strong></div>
+      <div class="insight"><small>Starting savings</small><strong id="startingSavingsValue">₹0</strong></div>
+      <div class="insight"><small>Year-to-date balance</small><strong id="yearToDateBalance">₹0</strong></div>
+    </div>
+    <p class="subtle" style="margin:12px 0 0">Your yearly plan is a reference, while year-to-date balance uses the transactions you record here.</p>
+  </section>
   <div class="section-title"><h3>Manage your money</h3><span>Simple entries, clearer picture.</span></div>
   <section class="card form-card">
     <div class="card-head"><div><h3>Add a transaction</h3><div class="subtle">Record income or an expense.</div></div><span class="pill">Quick add</span></div>
@@ -98,13 +133,30 @@ body.light .transaction{border-color:#e1e8f0}body.light .progress-track,body.lig
 </main>
 <footer class="footer">Made to make money easier to understand. <strong>Your entries stay in this browser on this device.</strong><br>Not a bank account or financial service. Avoid entering passwords, account numbers or other sensitive details.</footer>
 </div>
+
+<div class="modal-backdrop setup-backdrop" id="setupBackdrop" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+ <div class="modal setup-modal">
+  <div class="setup-mark">₹</div><div class="eyebrow">A fresh start</div>
+  <h2 id="setupTitle">Let's set up your money dashboard.</h2>
+  <p class="subtle">A few details help PocketSave show a useful starting picture. You can skip anything or change it later.</p>
+  <div class="setup-fields">
+   <div class="field"><label for="setupAnnualIncome">Income received / expected this year (₹)</label><input id="setupAnnualIncome" type="number" min="0" step="0.01" placeholder="e.g. 120000"></div>
+   <div class="field"><label for="setupStartingSavings">Savings you already have (₹)</label><input id="setupStartingSavings" type="number" min="0" step="0.01" placeholder="e.g. 15000"></div>
+   <div class="field"><label for="setupMonthlyBudget">Monthly spending limit (₹)</label><input id="setupMonthlyBudget" type="number" min="0" step="0.01" placeholder="e.g. 5000"></div>
+   <div class="field"><label for="setupGoalName">What are you saving for? (optional)</label><input id="setupGoalName" maxlength="45" placeholder="e.g. A new laptop"></div>
+   <div class="field"><label for="setupGoalTarget">Savings goal target (₹)</label><input id="setupGoalTarget" type="number" min="0" step="0.01" placeholder="e.g. 40000"></div>
+  </div>
+  <p class="setup-note">🔒 Your information stays in this browser on this device. No bank connection is used.</p>
+  <div class="modal-actions"><button class="btn secondary" id="setupSkip" type="button">Skip for now</button><button class="btn primary" id="setupSave" type="button">Build my dashboard →</button></div>
+ </div>
+</div>
 <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><h3 id="modalTitle">Update</h3><div id="modalBody"></div><div class="modal-actions"><button class="btn secondary" id="modalCancel">Cancel</button><button class="btn primary" id="modalSave">Save changes</button></div></div></div>
 <script>
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id),KEY='pocketsave_v2',OLD='ptdata',BUDGET='pocketsave_budget_v2',GOAL='pocketsave_goal_v2',CATBUDGET='pocketsave_category_budgets_v1';
 const today=new Date(),monthKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')};
-let month=monthKey(today),kind='expense',entries=[],budget=0,goal={name:'Your next goal',target:0,saved:0},categoryBudgets=safeRead(CATBUDGET,{}),modalSaveAction=null;
+let month=monthKey(today),kind='expense',entries=[],budget=0,goal={name:'Your next goal',target:0,saved:0},categoryBudgets=safeRead(CATBUDGET,{}),profile=safeRead('pocketsave_profile_v1',{setupComplete:false,year:new Date().getFullYear(),annualIncome:0,startingSavings:0}),modalSaveAction=null;
 const safeRead=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}};
 entries=safeRead(KEY,null);
 if(!Array.isArray(entries)){const old=safeRead(OLD,[]);entries=Array.isArray(old)?old.map((x,i)=>({id:'old-'+i,title:String(x.title||'Transaction'),amount:Number(x.value)||0,type:x.kind==='income'?'income':'expense',category:'Other',date:today.toISOString().slice(0,10)})):[]}
@@ -112,12 +164,14 @@ budget=Number(localStorage.getItem(BUDGET)??localStorage.getItem('ptbudget')??0)
 goal=safeRead(GOAL,goal);
 $('monthPicker').value=month;$('txDate').value=today.toISOString().slice(0,10);
 const money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2});
-const save=()=>{localStorage.setItem(KEY,JSON.stringify(entries));localStorage.setItem(BUDGET,String(budget));localStorage.setItem(GOAL,JSON.stringify(goal));localStorage.setItem(CATBUDGET,JSON.stringify(categoryBudgets));render()};
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(entries));localStorage.setItem(BUDGET,String(budget));localStorage.setItem(GOAL,JSON.stringify(goal));localStorage.setItem(CATBUDGET,JSON.stringify(categoryBudgets));localStorage.setItem('pocketsave_profile_v1',JSON.stringify(profile));render()};
 const selected=()=>entries.filter(x=>(x.date||'').slice(0,7)===month);
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(){
  const list=selected(),income=list.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0),spent=list.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0),balance=income-spent;
  $('incomeTotal').textContent=money(income);$('expenseTotal').textContent=money(spent);$('balanceTotal').textContent=money(balance);$('savedTotal').textContent=money(Math.max(0,balance));
+ const yr=today.getFullYear(),yearEntries=entries.filter(x=>(x.date||'').slice(0,4)===String(yr)),yearIncome=yearEntries.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0),yearExpenses=yearEntries.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0);
+ $('yearLabel').textContent=String(yr);$('yearlyIncomePlan').textContent=money(profile.annualIncome||0);$('startingSavingsValue').textContent=money(profile.startingSavings||0);$('yearToDateBalance').textContent=money((profile.startingSavings||0)+yearIncome-yearExpenses);
  $('budgetSpent').textContent=money(spent);$('budgetOf').textContent='of '+money(budget);let pct=budget?spent/budget*100:0;
  $('budgetProgress').style.width=Math.min(100,pct)+'%';$('budgetPercent').textContent=Math.round(pct)+'%';
  $('budgetStatus').textContent=!budget?'Not set':pct>100?'Over limit':pct>=80?'Nearly there':'On track';
@@ -163,7 +217,25 @@ $('transactionList').addEventListener('click',e=>{const b=e.target.closest('[dat
 $('monthPicker').addEventListener('change',e=>{if(e.target.value){month=e.target.value;render()}});
 $('searchTx').addEventListener('input',renderTransactions);$('filterTx').addEventListener('change',renderTransactions);
 function openModal(title,fields,onSave){$('modalTitle').textContent=title;$('modalBody').innerHTML=fields;$('modalBackdrop').classList.add('open');modalSaveAction=onSave}
+
+function openSetup(prefill=true){
+ if(prefill){$('setupAnnualIncome').value=profile.annualIncome||'';$('setupStartingSavings').value=profile.startingSavings||'';$('setupMonthlyBudget').value=budget||'';$('setupGoalName').value=goal.name==='Your next goal'?'':goal.name;$('setupGoalTarget').value=goal.target||''}
+ $('setupBackdrop').classList.add('open');
+}
+function closeSetup(){ $('setupBackdrop').classList.remove('open') }
+function saveSetup(){
+ const annual=Number($('setupAnnualIncome').value||0),starting=Number($('setupStartingSavings').value||0),monthly=Number($('setupMonthlyBudget').value||0),target=Number($('setupGoalTarget').value||0),name=$('setupGoalName').value.trim();
+ if([annual,starting,monthly,target].some(v=>!Number.isFinite(v)||v<0)){alert('Please enter valid amounts (zero or more).');return}
+ profile={setupComplete:true,year:today.getFullYear(),annualIncome:annual,startingSavings:starting};
+ budget=monthly;
+ if(name||target){goal={name:name||'My savings goal',target,saved:goal.saved||0}}
+ closeSetup();save();
+}
 function closeModal(){$('modalBackdrop').classList.remove('open');modalSaveAction=null}
+$('setupBtn').addEventListener('click',()=>openSetup(true));
+$('setupSave').addEventListener('click',saveSetup);
+$('setupSkip').addEventListener('click',()=>{profile.setupComplete=true;profile.year=today.getFullYear();save();closeSetup()});
+$('setupBackdrop').addEventListener('click',e=>{if(e.target===$('setupBackdrop'))return});
 $('modalCancel').addEventListener('click',closeModal);$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal()});
 $('modalSave').addEventListener('click',()=>{if(modalSaveAction&&modalSaveAction()!==false){save();closeModal()}});
 $('editBudgetBtn').addEventListener('click',()=>openModal('Set your monthly spending limit','<div class="field"><label for="modalBudget">Monthly limit (₹)</label><input id="modalBudget" type="number" min="0" step="0.01" value="'+(budget||'')+'" placeholder="e.g. 5000"></div>',()=>{const v=Number($('modalBudget').value);if(!Number.isFinite(v)||v<0)return false;budget=v;return true}));
@@ -171,6 +243,7 @@ $('resetBudgetBtn').addEventListener('click',()=>{budget=0;save()});
 $('editGoalBtn').addEventListener('click',()=>openModal('Your savings goal','<div class="field"><label for="modalGoalName">What are you saving for?</label><input id="modalGoalName" maxlength="45" value="'+escapeHTML(goal.name||'')+'" placeholder="e.g. A new bicycle"></div><div class="two"><div class="field"><label for="modalGoalTarget">Target (₹)</label><input id="modalGoalTarget" type="number" min="0" value="'+(goal.target||'')+'"></div><div class="field"><label for="modalGoalSaved">Already saved (₹)</label><input id="modalGoalSaved" type="number" min="0" value="'+(goal.saved||'')+'"></div></div>',()=>{const target=Number($('modalGoalTarget').value),saved=Number($('modalGoalSaved').value),name=$('modalGoalName').value.trim();if(!name||!Number.isFinite(target)||target<0||!Number.isFinite(saved)||saved<0)return false;goal={name,target,saved};return true}));
 $('exportBtn').addEventListener('click',()=>{if(!entries.length){alert('There are no transactions to export yet.');return}const rows=[['Date','Description','Type','Category','Amount'],...entries.map(x=>[x.date,x.title,x.type,x.category,x.amount])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pocketsave-transactions.csv';a.click();URL.revokeObjectURL(url)});
 render();
+if(!profile.setupComplete)openSetup(true);
 })();
 </script>
 </body>
